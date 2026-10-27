@@ -7,3 +7,4 @@ cursor-text = 11101A
 # cursor-invert-fg-bg = true
 keybind = global:opt+grave_accent=toggle_quick_terminal
 macos-option-as-alt = true
+#macos-titlebar-style = native
