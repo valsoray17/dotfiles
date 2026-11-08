@@ -480,7 +480,7 @@ binds {
     // ...
 
     // And you can also move a whole workspace to another monitor:
-    // Mod+Shift+Ctrl+Left  { move-workspace-to-monitor-left; }
+    Mod+Shift+Ctrl+N  { move-workspace-to-monitor-next; }
     // ...
 
     Mod+Page_Down      { focus-workspace-down; }
