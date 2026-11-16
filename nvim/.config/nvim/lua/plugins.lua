@@ -23,12 +23,22 @@ return {
   { 'neovim/nvim-lspconfig' },
   {
     'nvim-treesitter/nvim-treesitter',
-    version = '*',
+    -- main targets Neovim 0.12; the tagged releases are the frozen master API.
+    branch = 'main',
+    lazy = false,
     build = ':TSUpdate',
     config = function()
-      require('nvim-treesitter.configs').setup({
-        ensure_installed = { 'go', 'lua', 'json', 'yaml', 'toml', 'bash', 'markdown', 'javascript', 'typescript', 'tsx' },
-        highlight = { enable = true },
+      require('nvim-treesitter').install({
+        'go', 'lua', 'json', 'yaml', 'toml', 'bash',
+        'markdown', 'markdown_inline', 'javascript', 'typescript', 'tsx',
+      })
+      vim.api.nvim_create_autocmd('FileType', {
+        pattern = {
+          'go', 'lua', 'json', 'yaml', 'toml', 'sh', 'bash', 'markdown',
+          'javascript', 'typescript', 'typescriptreact',
+        },
+        -- pcall: no error if a parser is still installing or missing
+        callback = function() pcall(vim.treesitter.start) end,
       })
     end,
   },
