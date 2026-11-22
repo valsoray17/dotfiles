@@ -36,11 +36,13 @@ button:hover {
 }
 
 #workspaces button {
-  padding: 0 5px;
   background-color: transparent;
   color: #e0dcd4;
-  min-width: 30px;
   transition: all 0.2s ease;
+}
+
+#workspaces button label {
+  min-width: 20px;
 }
 
 #workspaces button:hover {

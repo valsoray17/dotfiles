@@ -47,3 +47,5 @@
 # Machine specific: [user], [credential] helper, etc. Last so it overrides the above.
 [include]
     path = ~/.gitconfig_local
+[init]
+	defaultBranch = main
