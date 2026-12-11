@@ -12,8 +12,8 @@
     last = log -1 HEAD
     a = add
     purr = pull --rebase
-    m = checkout master
-    ma = checkout main
+    m = checkout main
+    ms = checkout master
     ls = show --stat --oneline
     rollback = reset --soft HEAD~1
     done = "!f() { git checkout master && git branch -d @{-1}; }; f"
