@@ -6,13 +6,18 @@
     // "width": 1280, // Waybar width
     "spacing": 4, // Gaps between modules (4px)
     // Choose the order of the modules
+    // niri/* and mango/* are both listed: the one whose compositor isn't
+    // running fails to connect to its IPC socket and is skipped by waybar.
     "modules-left": [
-        "niri/workspaces"
+        "niri/workspaces",
+        "mango/workspaces",
+        "mango/layout"
         // "sway/mode",
         // "sway/scratchpad"
     ],
     "modules-center": [
-        "niri/window"
+        "niri/window",
+        "mango/window"
     ],
     "modules-right": [
         "idle_inhibitor",
@@ -24,6 +29,7 @@
         "temperature",
         "backlight",
         "niri/language",
+        "mango/language",
         "battery",
         "clock",
         "tray"
@@ -206,6 +212,24 @@
       "icon": false
     },
     "niri/language": {
+      "format": "{short}"
+    },
+    "mango/workspaces": {
+      "format": "{name}",
+      "hide-empty": true,
+      "on-click": "activate",
+      "on-click-right": "toggle"
+    },
+    "mango/window": {
+      "icon": false
+    },
+    "mango/layout": {
+      "format": "{}",
+      "format-S": "scroller",
+      "format-T": "tile",
+      "format-K": "deck"
+    },
+    "mango/language": {
       "format": "{short}"
     },
     "custom/power": {
