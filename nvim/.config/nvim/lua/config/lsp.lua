@@ -25,10 +25,17 @@ vim.lsp.enable('ts_ls')
 vim.lsp.config('marksman', {})
 vim.lsp.enable('marksman')
 
+vim.lsp.config('clangd', {})
+vim.lsp.enable('clangd')
+
 -- Diagnostics: built-in [d / ]d jump and open the float; <C-w>d shows it on demand
 vim.diagnostic.config({
   float = { border = "rounded" },
-  jump = { float = true },
+  jump = {
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_folat({ bufnr = bufnr, scope = "cursor", focus = false })
+    end,
+  },
 })
 
 -- LSP keymaps (set when an LSP attaches to a buffer)
@@ -64,5 +71,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
     vim.keymap.set('n', '<leader>ls', vim.lsp.buf.signature_help, opts)
     vim.keymap.set('i', '<C-s>', vim.lsp.buf.signature_help, opts)
     vim.keymap.set('n', '<leader>ld', vim.diagnostic.open_float, opts)
+
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client and client.name == 'clangd' then
+      vim.keymap.set('n', '<leader>lc', '<cmd>LspClangdSwitchSourceHeader<cr>', opts)
+    end
   end,
 })
