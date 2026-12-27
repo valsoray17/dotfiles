@@ -1,8 +1,8 @@
 [Unit]
 Description=Idle manager for Wayland
 Documentation=man:swayidle(1)
-PartOf=niri.service
-After=niri.service
+PartOf=modular-compositor.target
+After=modular-compositor.target
 
 [Service]
 Type=simple
@@ -13,4 +13,4 @@ ExecStart=/usr/bin/swayidle -w \
 Restart=on-failure
 
 [Install]
-WantedBy=niri.service
+WantedBy=modular-compositor.target

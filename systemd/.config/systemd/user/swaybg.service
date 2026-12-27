@@ -1,8 +1,8 @@
 [Unit]
 Description=Wallpaper renderer (swaybg)
-PartOf=niri.service
-After=niri.service
-Requisite=niri.service
+PartOf=modular-compositor.target
+After=modular-compositor.target
+Requisite=modular-compositor.target
 
 [Service]
 EnvironmentFile=%h/.config/swaybg/env
@@ -10,4 +10,4 @@ ExecStart=/usr/bin/swaybg -m ${MODE} -i ${WALLPAPER}
 Restart=on-failure
 
 [Install]
-WantedBy=niri.service
+WantedBy=modular-compositor.target

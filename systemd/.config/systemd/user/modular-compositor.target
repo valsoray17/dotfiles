@@ -1,0 +1,10 @@
+[Unit]
+Description=Services for modular compositor sessions (niri, mango), as opposed to a full DE
+Documentation=man:systemd.special(7)
+# Stops at logout together with the compositor's graphical session.
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Install]
+# The only place that lists compositors. GNOME/KDE never pull this in.
+WantedBy=niri.service mango-session.target
