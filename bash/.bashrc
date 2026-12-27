@@ -6,6 +6,11 @@ export HISTSIZE=100000
 export HISTCONTROL=ignoreboth:erasedups
 export CLICOLOR=1
 
+# Everything below is for interactive shells only. Login shells used to start
+# a session (niri-session, gnome-session, mango-session) source this via
+# .bash_profile without a terminal.
+[[ $- == *i* ]] || return
+
 #Expand directory variables
 shopt -s direxpand
 
